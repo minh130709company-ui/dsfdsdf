@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{
+  --bg:#000c08;
+  --green:#39ff14;
+  --dark:#001a12;
+  --font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+html,body{
+  margin:0;
+  height:100%;
+  background:radial-gradient(circle at 20% 20%, rgba(57,255,20,0.05), transparent 20%), #000;
+  color:var(--green);
+  font-family:var(--font);
+  overflow:hidden;
+}
+.wrapper{
+  display:flex;
+  height:100vh;
+}
+.terminal{
+  flex:1;
+  padding:20px;
+  position:relative;
+  background:linear-gradient(180deg,#000 0%,#001a12 100%);
+}
+.glitch{
+  font-weight:bold;
+  font-size:18px;
+  position:relative;
+  display:inline-block;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;
+  top:0;
+}
+.glitch::before{color:#ff00c8;transform:translate(-2px,0);opacity:0.6}
+.glitch::after{color:#00fff7;transform:translate(2px,0);opacity:0.6}
+.code{
+  margin-top:20px;
+  background:#000;
+  padding:15px;
+  height:60vh;
+  overflow:auto;
+  border:1px solid #033;
+}
+.input-line{
+  margin-top:10px;
+  display:flex;
+}
+input{
+  flex:1;
+  background:#000;
+  border:1px solid #033;
+  color:var(--green);
+  padding:8px;
+  font-family:var(--font);
+}
+button{
+  background:#000;
+  border:1px solid var(--green);
+  color:var(--green);
+  padding:8px 12px;
+  cursor:pointer;
+}
+.side{
+  width:300px;
+  background:#001a12;
+  padding:15px;
+  border-left:1px solid #033;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+th,td{
+  border-bottom:1px dashed #033;
+  padding:6px;
+  text-align:left;
+}
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh);opacity:0}
+}
+.balloon{
+  position:absolute;
+  font-size:26px;
+  animation:rise 3s linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="terminal">
+<div class="glitch" data-text="Xin chào em bé nhợn ngốc của anh, chào mừng Bống đến với phần mềm bị hackkk">
+Xin chào em bé nhợn ngốc của anh, chào mừng Bống đến với phần mềm bị hackkk
+</div>
+<div class="code" id="log"></div>
+<div class="input-line">
+<div>C:\></div>
+<input id="cmd" placeholder="chào anh bé | bé giận anh | Éo | Ừ" />
+<button onclick="run()">RUN</button>
+</div>
+</div>
+<div class="side">
+<h3>Bảng hướng dẫn lệnh</h3>
+<table>
+<tr><td>chào anh bé</td><td>Chào emmm bé ngoannnn + tim rơi</td></tr>
+<tr><td>bé giận anh</td><td>Ngoannn, Minnn thươn thươn iu iu nhợn ngốc cụa Minnn nhớ + tim nhiều hơn + hỏi hết giận chưa</td></tr>
+<tr><td>Éo</td><td>Bắn nhiều tim + chữ rơi + bóng bay (lần 2) + error (lần 3)</td></tr>
+<tr><td>Ừ</td><td>Xoa đầu, véo má, chíp chíp, bánh gấu</td></tr>
+</table>
+</div>
+</div>
+<script>
+const log = document.getElementById("log");
+let eoCount = 0;
+function write(text){log.innerHTML += text+"<br>";log.scrollTop=log.scrollHeight;}
+function heartRain(amount){
+ for(let i=0;i<amount;i++){
+   let h=document.createElement("div");
+   h.className="heart";
+   h.style.left=Math.random()*window.innerWidth+"px";
+   h.style.top="-20px";
+   h.style.animationDuration=(2+Math.random()*3)+"s";
+   h.style.color=`hsl(${Math.random()*360},100%,60%)`;
+   h.innerHTML="❤";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),5000);
+ }
+}
+function balloon(){
+ let b=document.createElement("div");
+ b.className="balloon";
+ b.style.left=Math.random()*window.innerWidth+"px";
+ b.style.bottom="0px";
+ b.innerHTML="🎈";
+ document.body.appendChild(b);
+ setTimeout(()=>{
+   b.remove();
+   heartRain(20);
+ },3000);
+}
+function run(){
+ let cmd=document.getElementById("cmd").value.trim();
+ write("C:\> "+cmd);
+ if(cmd==="chào anh bé"){
+   write("chào emmm bé ngoannnn");
+   heartRain(15);
+ }
+ else if(cmd==="bé giận anh"){
+   write("ngoannn, Minnn thươn thươn iu iu nhợn ngốc cụa Minnn nhớ");
+   heartRain(30);
+   setTimeout(()=>{
+     write("bé đã hếc giận Minnnn Minnn chưaaaa");
+   },1000);
+ }
+ else if(cmd==="Éo"){
+   eoCount++;
+   heartRain(40);
+   for(let i=0;i<30;i++){
+     let t=document.createElement("div");
+     t.className="heart";
+     t.style.left=Math.random()*window.innerWidth+"px";
+     t.style.top="-20px";
+     t.style.animationDuration=(3+Math.random()*2)+"s";
+     t.style.color="#39ff14";
+     t.innerHTML=["Minnn thương bé","Bé ngốc","bé ngoannn nhớ","chụttttttt"][Math.floor(Math.random()*4)];
+     document.body.appendChild(t);
+     setTimeout(()=>t.remove(),5000);
+   }
+   if(eoCount===2){balloon();}
+   if(eoCount>=3){write("ERROR: vui lòng thử lệnh Ừ");}
+ }
+ else if(cmd==="Ừ"){
+   write("ehehhheheheh xoaaaaaaa choa bé, Minn thươn bù đắp bằng nhìu cái xoa đầu nhé, véo má, và thật nhìu chíp chíp, bánh gấu nekkk");
+   heartRain(25);
+   setTimeout(()=>{
+     write("eheheheh Minnn thương ngốc, xoaaaaaaaaaaaaaaaaa, phùuuuuuuuu");
+   },1500);
+   eoCount=0;
+ }
+ else{
+   write("Lệnh không hợp lệ");
+ }
+ document.getElementById("cmd").value="";
+}
+</script>
+</body>
+</html>
